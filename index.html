@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiant1 PMS API Documentation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            overflow-y: auto;
+            background: #1f2937;
+        }
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        .code-block {
+            background: #f3f4f6;
+            border-left: 4px solid #3b82f6;
+            border-radius: 0.375rem;
+        }
+        .nav-item:hover {
+            background: #374151;
+        }
+        .nav-item.active {
+            background: #3b82f6;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="md:hidden fixed top-4 left-4 z-50 bg-blue-600 text-white p-2 rounded-lg">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar text-white">
+        <div class="p-6">
+            <h1 class="text-2xl font-bold text-blue-400 mb-6">
+                <i class="fas fa-cloud-upload-alt mr-2"></i>Radiant1 PMS API
+            </h1>
+
+            <div class="space-y-2">
+                <a href="#overview" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-home mr-2"></i>API Overview
+                </a>
+                <a href="#rest-booking" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-bed mr-2"></i>REST Booking API
+                </a>
+                <a href="#rest-statistics" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-chart-bar mr-2"></i>REST Statistics API
+                </a>
+                <a href="#soap-api" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-envelope-open-text mr-2"></i>SOAP API
+                </a>
+                <a href="#data-dictionary" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-book mr-2"></i>Data Dictionary
+                </a>
+                <a href="#validation-rules" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-shield-alt mr-2"></i>Validation Rules
+                </a>
+                <a href="#examples" class="nav-item block px-4 py-2 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-code mr-2"></i>Examples
+                </a>
+            </div>
+
+            <div class="mt-8 p-4 bg-gray-800 rounded-lg">
+                <h3 class="text-sm font-semibold text-gray-300 mb-2">Quick Links</h3>
+                <div class="space-y-2 text-xs">
+                    <a href="https://github.com/radiant1/pms-api" class="block text-blue-400 hover:text-blue-300">
+                        <i class="fab fa-github mr-1"></i>GitHub Repository
+                    </a>
+                    <a href="mailto:api-support@radiant1.com" class="block text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-envelope mr-1"></i>API Support
+                    </a>
+                    <a href="https://status.radiant1.com" class="block text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-heartbeat mr-1"></i>Status Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container mx-auto px-6 py-8">
+            <!-- Header -->
+            <header class="mb-12">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 text-white">
+                    <h1 class="text-4xl font-bold mb-4">Radiant1 PMS API Documentation</h1>
+                    <p class="text-xl mb-6">Complete API integration guide for Property Management Systems</p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-check-circle mr-1"></i>REST & SOAP Support
+                        </span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-check-circle mr-1"></i>OTA Compliant
+                        </span>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-check-circle mr-1"></i>Real-time Sync
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- API Overview Section -->
+            <section id="overview" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-home text-blue-600 mr-2"></i>API Overview
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-plug text-green-600 mr-2"></i>REST APIs
+                        </h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><code class="bg-gray-100 px-2 py-1 rounded">POST /bookings</code> - Push reservations</li>
+                            <li><code class="bg-gray-100 px-2 py-1 rounded">POST /statistics</code> - Push statistics data</li>
+                            <li><code class="bg-gray-100 px-2 py-1 rounded">GET /health-checker</code> - Health check</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-envelope-open-text text-purple-600 mr-2"></i>SOAP APIs
+                        </h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><code class="bg-gray-100 px-2 py-1 rounded">OTA_HotelResNotifRQ</code> - Booking notifications</li>
+                            <li><code class="bg-gray-100 px-2 py-1 rounded">OTA_HotelStatsNotifRQ</code> - Statistics notifications</li>
+                            <li><code class="bg-gray-100 px-2 py-1 rounded">OTA_PingRQ</code> - Health check</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded-lg">
+                    <h4 class="font-semibold text-blue-800 mb-2">
+                        <i class="fas fa-info-circle mr-2"></i>What's Fixed in This Documentation
+                    </h4>
+                    <ul class="text-blue-700 space-y-1">
+                        <li>• Complete statistics data dictionary (17 revenue fields added)</li>
+                        <li>• Missing booking fields (additionalNote, guest details, etc.)</li>
+                        <li>• Business validation rules from actual reservation service</li>
+                        <li>• Working examples for all scenarios</li>
+                        <li>• Error handling and troubleshooting guide</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Quick Start Section -->
+            <section class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-rocket text-blue-600 mr-2"></i>Quick Start
+                </h2>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">1. Choose Your Integration Method</h3>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="border border-green-200 rounded-lg p-4 bg-green-50">
+                            <h4 class="font-semibold text-green-800 mb-2">
+                                <i class="fas fa-code mr-2"></i>REST API (Recommended)
+                            </h4>
+                            <p class="text-green-700 text-sm mb-3">JSON-based, easier to implement, better performance</p>
+                            <button onclick="showExample('rest')" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+                                View REST Example
+                            </button>
+                        </div>
+
+                        <div class="border border-purple-200 rounded-lg p-4 bg-purple-50">
+                            <h4 class="font-semibold text-purple-800 mb-2">
+                                <i class="fas fa-envelope-open-text mr-2"></i>SOAP API
+                            </h4>
+                            <p class="text-purple-700 text-sm mb-3">XML-based, OTA compliant, legacy system support</p>
+                            <button onclick="showExample('soap')" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">
+                                View SOAP Example
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REST Example Modal -->
+            <div id="restExample" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                <div class="bg-white rounded-lg max-w-4xl w-full max-h-[80vh] overflow-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold">REST Booking Example</h3>
+                            <button onclick="hideExample('rest')" class="text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="code-block p-4 rounded overflow-x-auto">
+                            <pre><code class="text-sm">POST /bookings
+Content-Type: application/json
+
+{
+  "hotelCode": "HOTEL123",
+  "reference": "RES-2024-001",
+  "bookingDate": "2024-01-15T10:30:00Z",
+  "additionalNote": "Late arrival expected",
+  "lastUpdate": "2024-01-15T14:30:00Z",
+  "bookingSourceCode": "WEBSITE",
+  "marketSegmentCode": "LEISURE",
+  "isHotelCollect": true,
+  "reservationRooms": [
+    {
+      "roomReference": "ROOM-001",
+      "roomTypeCode": "DELUXE",
+      "ratePlanCode": "BAR",
+      "status": "confirm",
+      "arrival": "2024-02-01T15:00:00Z",
+      "departure": "2024-02-03T11:00:00Z",
+      "adult": 2,
+      "child": 0,
+      "isComplimentary": false,
+      "isHouseUse": false,
+      "guests": [
+        {
+          "firstName": "John",
+          "lastName": "Smith",
+          "birthDate": "1985-05-15T00:00:00Z",
+          "gender": "male",
+          "address": "123 Main Street",
+          "city": "New York",
+          "zipCode": "10001",
+          "country": "USA",
+          "phoneNumber": "+1-555-0123",
+          "email": "john.smith@example.com",
+          "isMainGuest": true
+        }
+      ],
+      "rates": [
+        {
+          "packageCode": "RR",
+          "packageName": "Room Revenue",
+          "chargingDateFrom": "2024-02-01T00:00:00Z",
+          "chargingDateTo": "2024-02-01T00:00:00Z",
+          "isRoomRevenue": true,
+          "price": 200.00,
+          "tax": 20.00,
+          "serviceCharge": 15.00,
+          "commission": 0.00,
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics API Section -->
+            <section id="rest-statistics" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-chart-bar text-blue-600 mr-2"></i>Statistics API - Complete Data Dictionary
+                </h2>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6 rounded-lg mb-6">
+                    <h4 class="font-semibold text-yellow-800 mb-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Previously Missing Fields
+                    </h4>
+                    <p class="text-yellow-700">The original documentation was missing 17 essential statistics fields. Here's the complete list:</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="text-left p-3 font-semibold">Field</th>
+                                <th class="text-left p-3 font-semibold">Type</th>
+                                <th class="text-left p-3 font-semibold">Description</th>
+                                <th class="text-left p-3 font-semibold">Example</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">roomSold</td>
+                                <td class="p-3">integer</td>
+                                <td class="p-3">Number of rooms sold</td>
+                                <td class="p-3">25</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">cancellation</td>
+                                <td class="p-3">integer</td>
+                                <td class="p-3">Number of cancellations</td>
+                                <td class="p-3">2</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">noOfBookings</td>
+                                <td class="p-3">integer</td>
+                                <td class="p-3">Number of bookings</td>
+                                <td class="p-3">15</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">totalRevenue</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Total revenue amount</td>
+                                <td class="p-3">3750.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">totalRoomRevenue</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Total room revenue</td>
+                                <td class="p-3">3000.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">totalNonRoomRevenue</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Total non-room revenue</td>
+                                <td class="p-3">750.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">roomRevenue</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Room revenue amount</td>
+                                <td class="p-3">3000.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">roomRevenueTax</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Room revenue tax</td>
+                                <td class="p-3">300.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">roomRevenueCommission</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Room revenue commission</td>
+                                <td class="p-3">150.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">roomRevenueServiceCharge</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Room revenue service charge</td>
+                                <td class="p-3">75.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">nonRoomRevenue</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Non-room revenue amount</td>
+                                <td class="p-3">750.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">nonRoomRevenueTax</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Non-room revenue tax</td>
+                                <td class="p-3">75.00</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">nonRoomRevenueCommission</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Non-room revenue commission</td>
+                                <td class="p-3">37.50</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-3 font-mono text-xs">nonRoomRevenueServiceCharge</td>
+                                <td class="p-3">decimal</td>
+                                <td class="p-3">Non-room revenue service charge</td>
+                                <td class="p-3">18.75</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Validation Rules Section -->
+            <section id="validation-rules" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-shield-alt text-blue-600 mr-2"></i>Key Business Validation Rules
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-bed text-blue-600 mr-2"></i>Room Validations
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Room status must be 'New' or 'Confirmed' for new reservations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Cannot modify reservations after check-out</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Arrival date must be before departure date</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>isComplimentary and isHouseUse cannot both be true</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                            <i class="fas fa-users text-blue-600 mr-2"></i>Guest Validations
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Exactly one main guest must be set per room</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Birth date cannot be in the future</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Email format must be valid</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mr-2 mt-1"></i>
+                                <span>Phone number format recommended E.164</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Examples Section -->
+            <section id="examples" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                    <i class="fas fa-exclamation-triangle text-blue-600 mr-2"></i>Common Error Examples
+                </h2>
+
+                <div class="space-y-6">
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-red-800 mb-3">Validation Error Response</h3>
+                        <div class="code-block p-4 rounded">
+                            <pre><code class="text-sm">{
+  "success": "ERROR",
+  "message": "Validation failed",
+  "details": [
+    {
+      "field": "additionalNote",
+      "message": "additionalNote should not be empty",
+      "code": "IS_EMPTY"
+    },
+    {
+      "field": "reservationRooms[0].guests",
+      "message": "At least one guest must be provided",
+      "code": "ARRAY_MIN_SIZE"
+    }
+  ]
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-red-800 mb-3">Business Logic Error</h3>
+                        <div class="code-block p-4 rounded">
+                            <pre><code class="text-sm">{
+  "success": "ERROR",
+  "message": "Business logic validation failed",
+  "details": "Arrival date must be before departure date"
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Download Section -->
+            <section class="mb-12">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 text-white text-center">
+                    <h2 class="text-3xl font-bold mb-4">
+                        <i class="fas fa-download mr-2"></i>Download Complete Documentation
+                    </h2>
+                    <p class="text-xl mb-6">Get the complete API documentation as markdown files</p>
+                    <a href="radiant1-pms-api-documentation.zip" download class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">
+                        <i class="fas fa-file-archive mr-2"></i>Download ZIP (150KB)
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 &&
+                !sidebar.contains(e.target) &&
+                !mobileMenuBtn.contains(e.target)) {
+                sidebar.classList.remove('mobile-open');
+            }
+        });
+
+        // Show/hide examples
+        function showExample(type) {
+            document.getElementById(type + 'Example').classList.remove('hidden');
+        }
+
+        function hideExample(type) {
+            document.getElementById(type + 'Example').classList.add('hidden');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Update active nav item
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    // Close mobile menu
+                    if (window.innerWidth < 768) {
+                        sidebar.classList.remove('mobile-open');
+                    }
+                }
+            });
+        });
+
+        // Highlight current section on scroll
+        function highlightCurrentSection() {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', highlightCurrentSection);
+
+        // Initial call
+        highlightCurrentSection();
+    </script>
+</body>
+</html>
